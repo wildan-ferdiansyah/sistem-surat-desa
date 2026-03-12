@@ -11,3 +11,146 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+
+enum ROLE {
+  warga
+  admin
+  kepala_desa
+}
+
+enum STATUS_PENGAJUAN {
+  menunggu
+  diverifikasi_admiin
+  ditolak_admin
+  menunggu_persetujuan
+  disetujui
+  ditolak
+  selesai
+}
+
+model user {
+  id    String @id @default(uuid())
+  username    String
+  email     String @unique
+  password String
+  nama     String
+  role      ROLE
+  is_active Boolean @default(false)
+
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  deleted_at   DateTime?
+
+  warga        warga?
+  pengajuan    pengajuan_surat[]
+  persetujuan  persetujuan[]
+}
+
+model warga {
+  id    String @id @default(uuid())
+  user_id   String @unique
+  nik     String
+  alamat  String
+  no_hp   String
+  tgl_lahir   DateTime @db.Date
+
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  deleted_at    DateTime?
+
+  user user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model jenis_surat {
+  id          String   @id @default(uuid())
+  nama        String
+  deskripsi   String?
+
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  deleted_at  DateTime?
+
+  template_surat template_surat[]
+  pengajuan      pengajuan_surat[]
+}
+
+model template_surat {
+  id             String   @id @default(uuid())
+  jenis_surat_id String
+  file_template  String
+
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  jenis_surat jenis_surat @relation(fields: [jenis_surat_id], references: [id], onDelete: Restrict)
+}
+
+model pengajuan_surat {
+  id              String           @id @default(uuid())
+  user_id         String
+  jenis_surat_id  String
+  keperluan       String?
+  status          STATUS_PENGAJUAN @default(menunggu)
+
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+  deleted_at      DateTime?
+
+  user        user        @relation(fields: [user_id], references: [id], onDelete: Restrict)
+  jenis_surat jenis_surat @relation(fields: [jenis_surat_id], references: [id], onDelete: Restrict)
+
+  dokumen        dokumen_upload[]
+  surat          surat_keluar?
+  persetujuan    persetujuan[]
+  riwayat_status riwayat_status[]
+}
+
+model dokumen_upload {
+  id            String   @id @default(uuid())
+  pengajuan_id  String
+  nama_file     String
+  url_file      String
+
+  created_at    DateTime @default(now())
+
+  pengajuan pengajuan_surat @relation(fields: [pengajuan_id], references: [id], onDelete: Cascade)
+}
+
+model surat_keluar {
+  id            String   @id @default(uuid())
+  pengajuan_id  String   @unique
+  file_surat    String
+  dibuat_oleh   String
+
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  pengajuan pengajuan_surat @relation(fields: [pengajuan_id], references: [id], onDelete: Restrict)
+}
+
+model persetujuan {
+  id              String   @id @default(uuid())
+  pengajuan_id    String
+  approver_id     String
+  keputusan       String
+  catatan         String?
+  file_signed     String?
+
+  created_at      DateTime @default(now())
+
+  pengajuan pengajuan_surat @relation(fields: [pengajuan_id], references: [id], onDelete: Restrict)
+
+  approver  user @relation(fields: [approver_id], references: [id], onDelete: Restrict)
+}
+
+model riwayat_status {
+  id            String   @id @default(uuid())
+  pengajuan_id  String
+  status        STATUS_PENGAJUAN
+  catatan       String?
+
+  created_at    DateTime @default(now())
+
+  pengajuan pengajuan_surat @relation(fields: [pengajuan_id], references: [id], onDelete: Cascade)
+}

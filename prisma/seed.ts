@@ -8,7 +8,6 @@ async function main() {
     create: {
       email: "admin123@gmail.com",
       nama: "Admin Desa",
-      username: "admin123",
       password: await bcrypt.hash("admin123", 10),
       role: "admin",
       is_active: true,
@@ -20,7 +19,6 @@ async function main() {
     create: {
       email: "kepaladesa123@gmail.com",
       nama: "Kepala Desa",
-      username: "kepaladesa123",
       password: await bcrypt.hash("kepaladesa123", 10),
       role: "kepala_desa",
       is_active: true,

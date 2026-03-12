@@ -53,10 +53,10 @@ export function LoginForm({
         </Field>
         <FieldSeparator>Atau lanjut dengan </FieldSeparator>
         <Field>
-          <Button variant="outline" type="button">
+          {/* <Button variant="outline" type="button">
             <GoogleIcons />
             Login dengan Google
-          </Button>
+          </Button> */}
           <FieldDescription className="text-center">
             Belum punya akun?{" "}
             <a href="/registrasi" className="underline underline-offset-4">

@@ -3,11 +3,13 @@ import { Menu, LogOut, Bell, FileText } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { SidebarMenuAdmin } from "@/data/admin/sidebar-menu";
 import SidebarAdmin from "@/components/layouts/sidebar/sidebar-admin";
-import { cn } from "@/lib/utils";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Admin -  Sistem Surat Desa",
+};
 
 export default function AdminLayout({
   children,
@@ -15,7 +17,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen w-full bg-muted/30">
+    <div className="flex min-h-screen w-full bg-white">
       <SidebarAdmin />
 
       <div className="flex flex-1 flex-col sm:pl-64">
@@ -28,13 +30,15 @@ export default function AdminLayout({
             <SheetContent side="left" className="w-64 p-0">
               <div className="flex h-16 items-center border-b px-6">
                 <Link
-                  href="/admin/dashboard"
+                  href="/dashboard"
                   className="flex items-center gap-2.5 font-semibold"
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-600">
                     <FileText className="h-4 w-4 text-white" />
                   </div>
-                  <span className="text-sm font-semibold">Sistem Desa</span>
+                  <span className="text-sm font-semibold text-cyan-500">
+                    ADMIN SISDES
+                  </span>
                 </Link>
               </div>
               <nav className="flex flex-col gap-0.5 p-3">
@@ -53,22 +57,18 @@ export default function AdminLayout({
           </Sheet>
 
           <div className="hidden sm:flex items-center gap-1 text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Admin</span>
+            <span className="font-medium text-foreground">
+              Admin Sistem Surat Desa (Kelola Surat Desa)
+            </span>
           </div>
 
           <div className="flex-1" />
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="relative h-8 w-8 rounded-full"
-            >
-              <Bell className="h-4 w-4" />
-              <Badge className="absolute -top-0.5 -right-0.5 h-4 w-4 p-0 flex items-center justify-center text-[10px] bg-blue-600 hover:bg-blue-600">
-                3
-              </Badge>
-            </Button>
+          <div>
+            <Link href="/logout" className="cursor-pointer">
+              <Button>
+                Logout <LogOut className="h-4 w-4" />
+              </Button>
+            </Link>
           </div>
         </header>
 

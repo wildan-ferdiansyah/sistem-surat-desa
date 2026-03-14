@@ -10,38 +10,42 @@ export default function SidebarAdmin() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col border-r bg-background sm:flex shadow-sm">
-      {/* Logo */}
-      <div className="flex h-16 items-center border-b px-6">
-        <Link href="/admin/dashboard" className="flex items-center gap-2.5 font-semibold">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
+    <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col border-r bg-cyan-600 sm:flex shadow-xl">
+      {/* Logo Section */}
+      <div className="flex h-16 items-center border-b border-cyan-500/50 px-6">
+        <Link href="/admin/dashboard" className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20 backdrop-blur-sm">
             <FileText className="h-4 w-4 text-white" />
           </div>
-          <span className="text-sm font-semibold tracking-tight">Sistem Desa</span>
+          <span className="text-sm font-bold tracking-wider text-white">ADMIN SISDES</span>
         </Link>
       </div>
 
-      {/* Nav */}
       <div className="flex-1 overflow-auto py-4">
         <div className="px-3">
-          <p className="mb-2 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+          <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-200/70">
             Menu Utama
           </p>
-          <nav className="space-y-0.5">
+          <nav className="space-y-1">
             {SidebarMenuAdmin.map((item) => {
-              const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+              const isActive = pathname === item.href || pathname.startsWith(item.href + "/");              
               return (
                 <Link
                   key={item.name}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-all duration-200",
                     isActive
-                      ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-400"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      ? "bg-white text-cyan-700 shadow-sm" // Saat Aktif: Background Putih, Teks Cyan
+                      : "text-cyan-50 hover:bg-cyan-500 hover:text-white" // Saat Idle: Teks Putih Transparan, Hover Cyan Terang
                   )}
                 >
-                  <item.icon className={cn("h-4 w-4 shrink-0", isActive ? "text-blue-600 dark:text-blue-400" : "")} />
+                  <item.icon 
+                    className={cn(
+                      "h-4 w-4 shrink-0 transition-colors", 
+                      isActive ? "text-cyan-600" : "text-cyan-100/80"
+                    )} 
+                  />
                   {item.name}
                 </Link>
               );
@@ -50,15 +54,15 @@ export default function SidebarAdmin() {
         </div>
       </div>
 
-      {/* Footer sidebar */}
-      <div className="border-t px-3 py-3">
+      {/* Profil Section (Bottom) */}
+      <div className="border-t border-cyan-500/50 px-3 py-4 bg-cyan-700/30">
         <div className="flex items-center gap-3 rounded-md px-3 py-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-cyan-500 text-[10px] font-bold text-white border border-cyan-400">
             AD
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium truncate">Admin</p>
-            <p className="text-xs text-muted-foreground truncate">admin@desa.id</p>
+            <p className="text-xs font-semibold text-white truncate">Administrator</p>
+            <p className="text-[10px] text-cyan-100/70 truncate">admin@desa.id</p>
           </div>
         </div>
       </div>
